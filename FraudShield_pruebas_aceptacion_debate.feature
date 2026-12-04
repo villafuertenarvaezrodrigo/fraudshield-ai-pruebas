@@ -19,12 +19,19 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y presiona el botón "Analizar"
     Entonces el sistema muestra el resultado del análisis
 
+     Ejemplos:
+    | mensaje                         | accion   | resultado_esperado           |
+    | Ganaste una beca, envía tu DNI  | Analizar | Riesgo alto: posible fraude  |
+    | Mañana tenemos clases           | Analizar | Riesgo bajo                   |
+    |                                | Analizar | Error: debe ingresar un texto |
+
   @Funcional @EP01 @HU01
   Escenario: HU01.2 - Campo de texto vacío
     Dado que el estudiante se encuentra en la pantalla de análisis de mensajes
     Cuando deja el campo de texto vacío
     Y presiona el botón "Analizar"
     Entonces el sistema muestra un mensaje indicando que debe ingresar un texto
+    
 
   @Funcional @EP01 @HU02
   Escenario: HU02.1 - Enlace válido
