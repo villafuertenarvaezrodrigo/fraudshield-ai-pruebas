@@ -29,7 +29,7 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
      Ejemplos:
     | mensaje                         | accion   | resultado_esperado           |
     | Ganaste una beca, envía tu DNI  | Analizar | Riesgo alto: posible fraude  |
-    | Mañana tenemos clases           | Analizar | Riesgo bajo                   |
+    | Mañana tenemos clases           | Analizar | Riesgo bajo                  |
     |                                | Analizar | Error: debe ingresar un texto |
 
   @Funcional @EP01 @HU02
@@ -47,10 +47,10 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Entonces el sistema le indica que corrija el formato del enlace
 
       Ejemplos:
-    | enlace                      | accion   | resultado_esperado           |
-    | https://beca-falsa.example  | Analizar | Nivel de riesgo alto         |
-    | https://universidad.example | Analizar | Nivel de riesgo bajo         |
-    | beca123                     | Analizar | Error: formato inválido      |
+    | enlace                      | accion   | resultado_esperado             |
+    | https://beca-falsa.example  | Analizar | Nivel de riesgo alto           |
+    | https://universidad.example | Analizar | Nivel de riesgo bajo           |
+    | beca123                     | Analizar | Error: formato inválido        |
     |                             | Analizar | Error: debe ingresar un enlace |
 
   @Funcional @EP01 @HU03
@@ -68,7 +68,7 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Entonces el sistema rechaza el archivo y muestra un mensaje de error
     
       Ejemplos:
-    | archivo      | accion           | resultado_esperado       |
+    | archivo      | accion           | resultado_esperado        |
     | mensaje.jpg  | Subir y analizar | Texto extraído y análisis |
     | correo.png   | Subir y analizar | Texto extraído y análisis |
     | captura.jpeg | Subir y analizar | Texto extraído y análisis |
@@ -128,8 +128,8 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y recomienda mantener la precaución
 
       Ejemplos:
-    | nivel | explicacion                          |
-    | Alto  | El mensaje solicita datos sensibles  |
+    | nivel | explicacion                           |
+    | Alto  | El mensaje solicita datos sensibles   |
     | Bajo  | No se identificaron señales de fraude |
 
   @Funcional @EP02 @HU07
