@@ -19,12 +19,6 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y presiona el botón "Analizar"
     Entonces el sistema muestra el resultado del análisis
 
-     Ejemplos:
-    | mensaje                         | accion   | resultado_esperado           |
-    | Ganaste una beca, envía tu DNI  | Analizar | Riesgo alto: posible fraude  |
-    | Mañana tenemos clases           | Analizar | Riesgo bajo                   |
-    |                                | Analizar | Error: debe ingresar un texto |
-
   @Funcional @EP01 @HU01
   Escenario: HU01.2 - Campo de texto vacío
     Dado que el estudiante se encuentra en la pantalla de análisis de mensajes
@@ -32,6 +26,11 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y presiona el botón "Analizar"
     Entonces el sistema muestra un mensaje indicando que debe ingresar un texto
     
+     Ejemplos:
+    | mensaje                         | accion   | resultado_esperado           |
+    | Ganaste una beca, envía tu DNI  | Analizar | Riesgo alto: posible fraude  |
+    | Mañana tenemos clases           | Analizar | Riesgo bajo                   |
+    |                                | Analizar | Error: debe ingresar un texto |
 
   @Funcional @EP01 @HU02
   Escenario: HU02.1 - Enlace válido
@@ -47,6 +46,13 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y presiona el botón "Analizar"
     Entonces el sistema le indica que corrija el formato del enlace
 
+      Ejemplos:
+    | enlace                      | accion   | resultado_esperado           |
+    | https://beca-falsa.example  | Analizar | Nivel de riesgo alto         |
+    | https://universidad.example | Analizar | Nivel de riesgo bajo         |
+    | beca123                     | Analizar | Error: formato inválido      |
+    |                             | Analizar | Error: debe ingresar un enlace |
+
   @Funcional @EP01 @HU03
   Escenario: HU03.1 - Imagen compatible
     Dado que el estudiante se encuentra en la pantalla de análisis de capturas
@@ -60,6 +66,13 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Cuando selecciona un archivo de formato no compatible
     Y presiona el botón "Subir y analizar"
     Entonces el sistema rechaza el archivo y muestra un mensaje de error
+    
+      Ejemplos:
+    | archivo      | accion           | resultado_esperado       |
+    | mensaje.jpg  | Subir y analizar | Texto extraído y análisis |
+    | correo.png   | Subir y analizar | Texto extraído y análisis |
+    | captura.jpeg | Subir y analizar | Texto extraído y análisis |
+    | archivo.pdf  | Subir y analizar | Error: formato inválido   |
 
   # EP-02: Comprensión y clasificación del riesgo
 
@@ -68,6 +81,11 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Dado que el estudiante envió un contenido con señales claras de fraude
     Cuando abre el resultado del análisis
     Entonces el sistema muestra al inicio un indicador de riesgo alto en color rojo
+    
+      Ejemplos:
+    | contenido                   | nivel | color |
+    | Solicitud falsa de DNI      | Alto  | Rojo  |
+    | Recordatorio de clases      | Bajo  | Verde |
 
   @Funcional @EP02 @HU04
   Escenario: HU04.2 - Contenido de riesgo bajo
@@ -82,11 +100,18 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Y presiona la sección "Señales detectadas"
     Entonces el sistema lista las señales y resalta las partes del contenido que las originan
 
+
   @Funcional @EP02 @HU05
   Escenario: HU05.2 - Contenido sin señales de fraude
     Dado que el estudiante analizó un contenido sin señales de fraude
     Cuando abre el resultado
     Entonces el sistema indica que no se detectaron señales relevantes
+    
+        Ejemplos:
+    | mensaje                     | resultado_esperado            |
+    | Envía tu contraseña         | Solicitud de datos sensibles  |
+    | Paga ahora o pierde tu beca | Presión y sentido de urgencia |
+    | Mañana tenemos clases       | Sin señales relevantes        |
 
   @Funcional @EP02 @HU06
   Escenario: HU06.1 - Explicación de riesgo detectado
@@ -102,11 +127,23 @@ Característica: Validación de funcionalidades y requisitos de calidad de Fraud
     Entonces el sistema indica por qué el contenido parece seguro
     Y recomienda mantener la precaución
 
+      Ejemplos:
+    | nivel | explicacion                          |
+    | Alto  | El mensaje solicita datos sensibles  |
+    | Bajo  | No se identificaron señales de fraude |
+
   @Funcional @EP02 @HU07
   Escenario: HU07.1 - Fraude clasificado
     Dado que el contenido analizado fue identificado como riesgoso
-    Cuando el estudiante abre el resultado del análisis
-    Entonces el sistema muestra la categoría de fraude y una breve descripción de esta
+    Cuando el estudiante abre el resultado del análisis "<contenido>"
+    Entonces el sistema muestra la categoría "<categoria>"
+
+      Ejemplos:
+    | contenido                     | categoria           |
+    | Solicitud de contraseña       | Phishing            |
+    | Identidad institucional falsa | Suplantación        |
+    | Oferta de una beca falsa      | Fraude de becas     |
+    | Fraude desconocido            | Otro tipo de fraude |
 
   @Funcional @EP02 @HU07
   Escenario: HU07.2 - Fraude no clasificable
